@@ -5,7 +5,16 @@ const routes = [
     children: [
       { path: '', component: () => import('@/pages/IndexPage.vue') },
       { path: 'second', component: () => import('@/pages/SecondPage.vue') },
+      { path: 'products', component: () => import('@/pages/ProductPage.vue') },
     ],
+  },
+  {
+    path: '/signin',
+    component: () => import('@/pages/SignInPage.vue'),
+  },
+  {
+    path: '/signup',
+    component: () => import('@/pages/SignUpPage.vue'),
   },
 
   // Always leave this as last one,

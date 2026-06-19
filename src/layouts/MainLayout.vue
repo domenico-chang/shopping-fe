@@ -4,17 +4,30 @@
       <q-toolbar>
         <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
 
-        <q-toolbar-title> Quasar App </q-toolbar-title>
+        <q-toolbar-title>Shopping App</q-toolbar-title>
 
-        <div>Quasar v{{ $q.version }}</div>
+        <q-space />
+
+        <q-btn v-if="authStore.isAuthenticated" flat label="Cerrar sesión" @click="logout" />
+        <q-btn v-else flat label="Iniciar sesión" to="/signin" />
       </q-toolbar>
     </q-header>
 
     <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
       <q-list>
-        <q-item-label header> Essential Links </q-item-label>
-
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
+        <q-item-label header>Menú</q-item-label>
+        <q-item clickable v-ripple to="/">
+          <q-item-section avatar><q-icon name="home" /></q-item-section>
+          <q-item-section>Inicio</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/products">
+          <q-item-section avatar><q-icon name="shopping_bag" /></q-item-section>
+          <q-item-section>Productos</q-item-section>
+        </q-item>
+        <q-item clickable v-ripple to="/second">
+          <q-item-section avatar><q-icon name="widgets" /></q-item-section>
+          <q-item-section>Otra vista</q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
 
@@ -26,56 +39,20 @@
 
 <script setup>
 import { ref } from 'vue'
-import EssentialLink from '@/components/EssentialLink.vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 
-const linksList = [
-  {
-    label: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
-  },
-  {
-    label: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
-  },
-  {
-    label: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    label: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    label: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    label: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    label: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
-  },
-]
+const router = useRouter()
+const authStore = useAuthStore()
 
 const leftDrawerOpen = ref(false)
 
 function toggleLeftDrawer() {
   leftDrawerOpen.value = !leftDrawerOpen.value
+}
+
+function logout() {
+  authStore.logout()
+  router.push('/signin')
 }
 </script>
